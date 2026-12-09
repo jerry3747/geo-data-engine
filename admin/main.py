@@ -10,8 +10,10 @@
   - 简易 Web UI
 
 启动：
-  python -m admin.main            # 或 uvicorn admin.main:app --host 0.0.0.0 --port 8843
+  python -m admin.main            # 或 uvicorn admin.main:app --host 0.0.0.0 --port 8000
 配置：读取根目录 worker_config.py 的 REDIS_URL（与 worker 共用）。
+端口：默认 8000，可用环境变量 ADMIN_PORT 覆盖（注意 Windows 保留端口段
+8756-9855 内的端口无法绑定，如 8843/9000，会报 winerror 10013）。
 """
 import csv
 import datetime
@@ -264,4 +266,5 @@ def _csv_response(rows, filename):
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run("admin.main:app", host="0.0.0.0", port=8843, reload=False)
+    port = int(os.environ.get("ADMIN_PORT", 8000))
+    uvicorn.run("admin.main:app", host="0.0.0.0", port=port, reload=False)

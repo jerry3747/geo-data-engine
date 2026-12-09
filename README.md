@@ -234,10 +234,10 @@ admin/
 
 ```bash
 pip install -r requirements.txt
-python -m admin.main            # 或 uvicorn admin.main:app --host 0.0.0.0 --port 8843
+python -m admin.main            # 或 uvicorn admin.main:app --host 0.0.0.0 --port 8000
 ```
 
-然后访问 <http://localhost:8843>。后台从 `worker_config.py`（或 `REDIS_URL` 环境变量）读取 Redis 地址；未配置 Redis 时仍可启动并浏览任务，但队列/worker/建任务接口会返回明确提示。
+然后访问 <http://localhost:8000>。后台从 `worker_config.py`（或 `REDIS_URL` 环境变量）读取 Redis 地址；未配置 Redis 时仍可启动并浏览任务，但队列/worker/建任务接口会返回明确提示。端口默认 8000，可用环境变量 `ADMIN_PORT` 覆盖（注意 Windows 保留端口段 8756-9855 内的端口如 8843/9000 无法绑定）。
 
 ## 📊 按天汇总导出 CSV
 

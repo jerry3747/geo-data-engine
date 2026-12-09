@@ -234,10 +234,10 @@ When creating a task you can tune how the crawl behaves:
 
 ```bash
 pip install -r requirements.txt
-python -m admin.main            # or: uvicorn admin.main:app --host 0.0.0.0 --port 8843
+python -m admin.main            # or: uvicorn admin.main:app --host 0.0.0.0 --port 8000
 ```
 
-Then open <http://localhost:8843>. The dashboard reads `REDIS_URL` from `worker_config.py` (or the `REDIS_URL` env var); without Redis it still starts and you can browse tasks, but queue/worker/creation endpoints return a clear message.
+Then open <http://localhost:8000>. The dashboard reads `REDIS_URL` from `worker_config.py` (or the `REDIS_URL` env var); without Redis it still starts and you can browse tasks, but queue/worker/creation endpoints return a clear message. Default port is 8000; override with the `ADMIN_PORT` env var (note ports inside Windows' reserved range 8756-9855 such as 8843/9000 cannot be bound).
 
 ## 📊 Export Results to CSV
 
